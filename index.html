@@ -12,6 +12,21 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/styles.css" />
+
+    <style>
+    [hidden] { display: none !important; }
+    .campus-logos { padding: 2.4rem 0; background: #f8fafc; border-bottom: 1px solid #e2e8f0; }
+    .campus-logos-grupo { margin-top: 1.5rem; }
+    .campus-logos-grupo h3 { margin: 0 0 0.7rem; font-size: 0.92rem; letter-spacing: 0.08em; text-transform: uppercase; color: #0d3b8c; }
+    .campus-logos-linha { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+    .campus-logos-linha img { height: 72px; width: auto; max-width: 220px; object-fit: contain; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 0.45rem 0.6rem; }
+    .player-chapa99 { max-width: 440px; margin: 0 auto; }
+    .player-chapa99 video { display: block; width: 100%; height: auto; border-radius: 16px; background: #000; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35); }
+    .player-chapa99-barra { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: space-between; }
+    .player-chapa99-estado { margin: 0; flex: 1 1 260px; color: #fff; font-weight: 600; font-size: 0.95rem; }
+    .player-chapa99-botoes { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .player-chapa99-botoes .btn.is-active { background: #ffd000; border-color: #ffd000; color: #061c46; }
+    </style>
 </head>
 <body>
   <div class="topbar">
@@ -49,6 +64,32 @@
   </header>
 
   <main>
+    <!-- PLAYER SEQUENCIAL DOS VÍDEOS: 02 → 03 (COMO VOTAR) → OFICIAL -->
+    <section class="section section-navy" id="videos-chapa99">
+      <div class="container">
+        <div class="section-header">
+          <span class="pill">Vídeos da Chapa 99 · em sequência</span>
+          <h2>Assista aos vídeos da Chapa 99</h2>
+          <p>Começa sozinho, em sequência: vídeo 02, vídeo 03 (como votar) e vídeo oficial. <strong>O som depende do navegador:</strong> ele é liberado com um toque na tela, um clique ou uma tecla. No computador, rolar a página ou mover o mouse não libera o som.</p>
+        </div>
+        <div class="player-chapa99" id="player-chapa99">
+          <video controls playsinline preload="metadata" poster="assets/media/poster-video02.jpg" aria-label="Vídeos da Chapa 99 em sequência">
+            Seu navegador não suporta a reprodução de vídeo HTML5.
+          </video>
+          <div class="player-chapa99-barra">
+            <p class="player-chapa99-estado" id="player-chapa99-estado" aria-live="polite">Carregando o vídeo 02…</p>
+            <div class="player-chapa99-botoes">
+              <button class="btn btn-primary btn-sm" type="button" data-player-som hidden>🔊 Ativar som</button>
+              <button class="btn btn-outline-light btn-sm" type="button" data-player-etapa="0">1 · Vídeo 02</button>
+              <button class="btn btn-outline-light btn-sm" type="button" data-player-etapa="1">2 · Como votar</button>
+              <button class="btn btn-outline-light btn-sm" type="button" data-player-etapa="2">3 · Vídeo oficial</button>
+              <button class="btn btn-outline-light btn-sm" type="button" data-player-reiniciar hidden>Assistir de novo</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- HERO -->
     <section class="hero">
       <div class="container hero-grid">
@@ -67,7 +108,7 @@
           <div class="hero-metrics">
             <div class="metric-box"><strong>08/12/2026</strong><span>Votação SiE (09h–21h RO)</span></div>
             <div class="metric-box"><strong>1/3 · 1/3 · 1/3</strong><span>Paridade Docentes, TAEs e Discentes</span></div>
-            <div class="metric-box"><strong>6 Cursos + 2 Pós</strong><span>Compromisso com todo o Campus</span></div>
+            <div class="metric-box"><strong>6 Cursos + 3 Pós</strong><span>Compromisso com todo o Campus</span></div>
           </div>
         </div>
         <div class="hero-card">
@@ -80,14 +121,52 @@
       </div>
     </section>
 
-    <!-- FAIXA DE IDENTIDADE VISUAL E LOGOS OFICIAIS -->
-    <section class="logos-bar" aria-label="Identidade acadêmica do Campus">
-      <div class="container logos-bar-inner">
-        <span class="logos-label">Campus UNIR Rolim de Moura · Departamentos dos Candidatos</span>
-        <div class="logos-group">
-          <img src="assets/img/logos/logo_unir_horizontal_08-11-26.png" alt="Logo UNIR" />
-          <img src="assets/img/logos/engenharia_florestal_unir_-_logo_marca_26_horizontal_para_fundos_claros_.png" alt="Engenharia Florestal UNIR" />
-          <img src="assets/img/logos/medicinavet_simbolo.png" alt="Medicina Veterinária UNIR" />
+    <!-- IDENTIDADE ACADÊMICA: 14 LOGOS OFICIAIS DO CAMPUS (catálogo de 14 logos) -->
+    <section class="campus-logos" aria-labelledby="campus-logos-titulo">
+      <div class="container">
+        <div class="section-header">
+          <span class="pill pill-navy">Campus UNIR Rolim de Moura</span>
+          <h2 id="campus-logos-titulo">CADA CURSO / Tem Voz e Ouvimos!</h2>
+          <p>Logos oficiais dos cursos de graduação, dos programas de pós-graduação, das empresas júniors, das atléticas e do Campus.</p>
+        </div>
+        <div class="campus-logos-grupo">
+          <h3>6 Cursos de Graduação</h3>
+          <div class="campus-logos-linha">
+            <img src="assets/img/logos-campus/curso-engenharia-florestal.png" alt="Curso de Engenharia Florestal — UNIR" loading="lazy" />
+            <img src="assets/img/logos-campus/curso-medicina-veterinaria.png" alt="Curso de Medicina Veterinária — UNIR" loading="lazy" />
+            <img src="assets/img/logos-campus/curso-historia.png" alt="Curso de História — UNIR" loading="lazy" />
+            <img src="assets/img/logos-campus/curso-pedagogia.png" alt="Curso de Pedagogia — UNIR" loading="lazy" />
+            <img src="assets/img/logos-campus/curso-educacao-do-campo.png" alt="Curso de Educação do Campo — UNIR" loading="lazy" />
+            <img src="assets/img/logos-campus/curso-engenharia-agronomica.png" alt="Curso de Engenharia Agronômica — UNIR" loading="lazy" />
+          </div>
+        </div>
+        <div class="campus-logos-grupo">
+          <h3>3 Pós-graduações</h3>
+          <div class="campus-logos-linha">
+            <img src="assets/img/logos-campus/pos-pgca.png" alt="PGCA — UNIR" loading="lazy" />
+            <img src="assets/img/logos-campus/pos-ppgaa.png" alt="PPGAA — UNIR" loading="lazy" />
+            <img src="assets/img/logos-campus/pos-ppgecn.png" alt="PPGECN — UNIR" loading="lazy" />
+          </div>
+        </div>
+        <div class="campus-logos-grupo">
+          <h3>2 Empresas Júnior</h3>
+          <div class="campus-logos-linha">
+            <img src="assets/img/logos-campus/univet.png" alt="UNIVET — Empresa Júnior" loading="lazy" />
+            <img src="assets/img/logos-campus/floresta-jr.png" alt="Floresta Jr. — Empresa Júnior" loading="lazy" />
+          </div>
+        </div>
+        <div class="campus-logos-grupo">
+          <h3>2 Atléticas</h3>
+          <div class="campus-logos-linha">
+            <img src="assets/img/logos-campus/atletica-nativa.png" alt="Atlética Nativa" loading="lazy" />
+            <img src="assets/img/logos-campus/atletica-necrotica.png" alt="Atlética Necrótica" loading="lazy" />
+          </div>
+        </div>
+        <div class="campus-logos-grupo">
+          <h3>Campus</h3>
+          <div class="campus-logos-linha">
+            <img src="assets/img/logos-campus/unir-campus-rolim-de-moura.png" alt="UNIR — Campus Rolim de Moura" loading="lazy" />
+          </div>
         </div>
       </div>
     </section>
@@ -187,28 +266,6 @@
       </div>
     </section>
 
-    <!-- VÍDEO OFICIAL DA CHAPA 99 -->
-    <section class="section section-navy" id="video-oficial">
-      <div class="container">
-        <div class="section-header">
-          <span class="pill">Mensagem Oficial da Chapa 99</span>
-          <h2>Assista ao vídeo da Prof.ª Sylviane e do Prof. Ivan</h2>
-          <p>Propostas para o Restaurante Universitário (RU), Fazenda Escola (Km 15), Clínica Escola (CEV–UNIR), servidores e todos os cursos do Campus.</p>
-        </div>
-        <div class="hero-card" style="max-width:860px;margin-inline:auto;">
-          <video controls playsinline preload="metadata" poster="assets/img/banner-chapa99-oficial.jpg" style="width:100%;max-height:540px;border-radius:16px;background:#000;display:block;">
-            <source src="assets/media/chapa99-video1.mp4" type="video/mp4" />
-            <track kind="subtitles" src="assets/media/chapa99-video1-propostas.vtt" srclang="pt" label="Português" default />
-            Seu navegador não suporta a reprodução de vídeo HTML5.
-          </video>
-          <div class="hero-card-caption">
-            <span>Legendas em Português revisadas (.VTT / .SRT)</span>
-            <a class="btn btn-wa btn-sm" data-wa-origem="Player Vídeo Início" data-wa-assunto="Comentar o vídeo da Chapa 99">Dialogar no WhatsApp</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- DIAGRAMA DE FLUXO NUMERADO (ESTILO SLIDES 8 E 9 TCC) -->
     <section class="section">
       <div class="container">
@@ -222,7 +279,7 @@
           <div class="flow-step"><span class="flow-step-num">2</span><h3>Transparência</h3><p>Informe periódico público sobre orçamento, obras, compras e colegiados.</p></div>
           <div class="flow-step"><span class="flow-step-num">3</span><h3>Fluxos Ágeis</h3><p>SERCA, CADM, capacitação, saúde física/mental e reposição de servidores/EBTTs.</p></div>
           <div class="flow-step"><span class="flow-step-num">4</span><h3>Obras &amp; Práticas</h3><p>RU, Fazenda Km 15, CEV–UNIR, Agronomia, auditórios e aulas práticas.</p></div>
-          <div class="flow-step"><span class="flow-step-num">5</span><h3>Impacto Regional</h3><p>6 cursos e 2 programas de pós integrados a Rolim de Moura e Zona da Mata.</p></div>
+          <div class="flow-step"><span class="flow-step-num">5</span><h3>Impacto Regional</h3><p>6 cursos e 3 programas de pós integrados a Rolim de Moura e Zona da Mata.</p></div>
         </div>
       </div>
     </section>
@@ -311,6 +368,7 @@
           <h4>Documentos &amp; Votação</h4>
           <ul>
             <li><a href="carta-na-integra.html">Carta à Comunidade</a></li>
+            <li><a href="documentos-oficiais.html">Documentos oficiais em texto</a></li>
             <li><a href="como-votar-e-documentos.html">Como Votar (08/12) &amp; Edital</a></li>
             <li><a href="faq-e-consulta.html">FAQ &amp; Consulta de Prioridades</a></li>
             <li><a href="qr-code.html">QR Code Oficial</a></li>
@@ -329,5 +387,6 @@
   <a class="wa-float" data-wa-origem="Botão Flutuante Início" data-wa-assunto="Dúvida ou sugestão Chapa 99">💬 WhatsApp Chapa 99</a>
   <script src="assets/config.js"></script>
   <script src="assets/app.js"></script>
+  <script src="assets/video-player.js"></script>
 </body>
 </html>

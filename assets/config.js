@@ -8,7 +8,7 @@ window.CHAPA99_CONFIG = {
   chapaNumero: '99',
   chapaNome: 'Chapa 99 — Diálogo e Ação',
   chapaSubtitulo: 'Gestão Participativa e Transparente · UNIR Campus Rolim de Moura',
-  siteUrl: 'https://chapa99-unir.pages.dev',
+  siteUrl: 'https://chapa99-unir.github.io',
   whatsappNumero: '5569984498696',
   whatsappExibicao: '(69) 98449-8696',
   sieUrl: 'https://sistemas.unir.br/eleicao/pages/login.xhtml',
